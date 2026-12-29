@@ -1,0 +1,149 @@
+{
+ "title": "The last slice",
+ "method": "narrated",
+ "_note": "A complete sample with invented characters. The cat tells the story. Read it for the rhythm: a real-life shot before every fantasy, one colour world per shot, silence before the turn, and the one who judged is the one who did it.",
+ "direction": "[old ninja master, deep, slow, dry, dead serious]",
+ "wear": {
+  "mochi": "everyday",
+  "noa": "everyday",
+  "dan": "everyday"
+ },
+ "cues": {
+  "crime": "Cold suspense anime score, a single low cello note and slow ticking percussion, a crime has been found.",
+  "trial": "Huge theatrical samurai trial score: pounding taiko drums, sharp shamisen strikes, low male choir hum, menacing.",
+  "night": "Quiet moonlit noir score, solo shakuhachi flute over soft low strings, secretive.",
+  "truth": "A sudden dramatic orchestral revelation hit, then a trembling high string note.",
+  "deal": "Sly quiet heist comedy score, pizzicato strings and brushed snare, very cheeky, small."
+ },
+ "shots": [
+  {
+   "id": "01",
+   "s": 4,
+   "cast": [
+    "noa",
+    "mochi"
+   ],
+   "cue": "crime",
+   "who": "mochi",
+   "ja": "この家で、ケーキが消えた",
+   "sub": {
+    "en": "In this house\na cake has vanished",
+    "he": "בבית הזה\nנעלמה עוגה"
+   },
+   "act": "Plain bright morning kitchen in cool white and pale blue. Noa stands at the open fridge holding a white cake plate that is empty except for crumbs and one strawberry stem, staring at it in shock, mouth closed. Mochi the cat sits on the counter in the near foreground, seen from the side, eyes half closed, completely calm.",
+   "motion": "Noa slowly lifts the empty plate closer to her face, her eyes widen and one eyelid twitches. The cat in front only flicks the tip of his tail. Slow push-in. Sound: fridge hum, one crumb falling on the plate."
+  },
+  {
+   "id": "02",
+   "s": 3.4,
+   "cast": [
+    "noa",
+    "dan"
+   ],
+   "cue": "trial",
+   "who": "mochi",
+   "ja": "容疑者は一人だ",
+   "sub": {
+    "en": "There is only one suspect",
+    "he": "יש רק חשוד אחד"
+   },
+   "act": "Fantasy samurai courtroom in deep red and black, seen from very low on the floor. Noa sits high on a raised platform like a shogun judge, a dark red ceremonial coat over her cream sweater, one hand holding the empty cake plate like evidence, a giant black sun behind her. Far below in front Dan kneels, small, his back to us, shoulders hunched, in his navy hoodie.",
+   "motion": "Red banners snap in the wind, sparks drift. Noa slowly leans forward and her shadow falls over Dan, who shrinks and trembles. The camera creeps forward along the floor. Sound: one deep taiko hit, banners cracking."
+  },
+  {
+   "id": "03",
+   "s": 3,
+   "cast": [
+    "dan"
+   ],
+   "cue": "trial",
+   "who": "mochi",
+   "ja": "目が泳いでいる",
+   "sub": {
+    "en": "His eyes will not stay still",
+    "he": "העיניים שלו בורחות"
+   },
+   "act": "Extreme close-up of Dan's face filling the whole picture, tilted angle, sickly yellow and black, hard light from below, both pupils tiny and looking to the side, big drops of sweat, mouth pressed tightly shut in a wobbly line.",
+   "motion": "His pupils dart left, right, left. A big drop of sweat rolls down his temple and his closed mouth wobbles. Tiny camera shake. Sound: fast heartbeat."
+  },
+  {
+   "id": "04",
+   "s": 3.6,
+   "cast": [
+    "dan"
+   ],
+   "cue": "night",
+   "who": "mochi",
+   "ja": "夜中に、水を飲んだだけだと言う",
+   "sub": {
+    "en": "He says he only got up\nfor a glass of water",
+    "he": "הוא טוען שקם בלילה\nרק לשתות מים"
+   },
+   "act": "The same kitchen at night in deep blue moonlight, very wide shot from the ceiling corner like a security camera. Tiny Dan in his navy hoodie stands alone at the sink drinking a glass of water, a long shadow behind him. The fridge is closed.",
+   "motion": "Dan drinks slowly, stops, looks over his shoulder at the fridge, then goes on drinking. Moonlight and curtain shadows move across the floor. Locked camera. Sound: night crickets, swallowing water."
+  },
+  {
+   "id": "05",
+   "s": 3.6,
+   "cast": [
+    "dan",
+    "noa"
+   ],
+   "who": "mochi",
+   "ja": "やつは詫びた、ケーキ三つで",
+   "sub": {
+    "en": "He apologised\nwith three cakes",
+    "he": "הוא התנצל\nעם שלוש עוגות"
+   },
+   "sound": 0.7,
+   "act": "Plain flat daylight, the hallway at home, deadpan comedy, straight side view. Dan bows very low, his back perfectly horizontal, holding out a tall stack of three pink cake boxes with both hands. Noa stands opposite with her arms folded, chin up, looking down at him, unimpressed, mouth closed.",
+   "motion": "Dan bows even lower and the stack of boxes wobbles dangerously, he balances it. After a pause Noa takes only the top box with one hand, nods once and turns away. Locked camera. Sound: quiet room, cardboard creaking, a clock ticking."
+  },
+  {
+   "id": "06",
+   "s": 2.8,
+   "cast": [
+    "mochi"
+   ],
+   "who": "mochi",
+   "ja": "だが、わたしは見ていた",
+   "sub": {
+    "en": "But I saw everything",
+    "he": "אבל אני ראיתי הכול"
+   },
+   "sound": 0.3,
+   "act": "Extreme close-up of the cat Mochi's face in total darkness, only one huge yellow eye is lit, wide open for the first time, the scar above it. In the black pupil a small bright reflection: an open glowing fridge and the silhouette of a woman with a loose bun holding a fork.",
+   "motion": "The yellow eye opens wider, the pupil narrows to a slit and the small reflection of the glowing fridge gets clearer. Very slow push-in towards the pupil. Sound: complete silence, then one soft low purr."
+  },
+  {
+   "id": "07",
+   "s": 3.4,
+   "cast": [
+    "noa"
+   ],
+   "cue": "truth",
+   "act": "Night kitchen, the only light is the warm golden light from the open fridge. Noa crouches on the floor in front of it like a caught thief, in her cream sweater, a fork in her right hand halfway to her mouth, the last slice of strawberry cake on a plate in her left hand, cream on the tip of her nose, both cheeks full, frozen, eyes huge, looking straight at us.",
+   "motion": "She is frozen with full cheeks for one second, then only her eyes move slowly down towards the camera. One strawberry rolls off the cake and drops. Fast crash zoom at the start, then completely still. Sound: a strawberry landing softly, fridge hum."
+  },
+  {
+   "id": "08",
+   "s": 6,
+   "cast": [
+    "noa",
+    "mochi",
+    "dan"
+   ],
+   "cue": "deal",
+   "who": "mochi",
+   "wait": 1.6,
+   "ja": "沈黙は、高くつく",
+   "sub": {
+    "en": "Silence is expensive",
+    "he": "שתיקה עולה כסף"
+   },
+   "act": "Night kitchen, warm fridge light, low angle at floor level, comic crime-deal composition. On the left Noa sits on the floor and slides a white plate with a whole grilled salmon towards the cat with one hand, a finger of her other hand on her closed lips. On the right Mochi sits upright like a mafia boss, eyes half closed, one paw already on the edge of the plate. In the background through the doorway Dan sleeps on the sofa in his navy hoodie, hugging an empty pink cake box, innocent.",
+   "motion": "Noa slowly pushes the salmon plate closer with one hand. The cat does not look at the fish, he looks at her, then slowly puts his paw on the plate and pulls it to himself, and gives one dignified nod. In the background Dan hugs his cake box tighter in his sleep. Locked camera, extremely slow pull back. Mouths stay closed. Sound: a plate scraping on tiles, a soft snore from the next room."
+  }
+ ],
+ "finish": {}
+}

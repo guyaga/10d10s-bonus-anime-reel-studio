@@ -1,0 +1,119 @@
+{
+ "title": "The restaurant",
+ "_note": "A complete episode for the talking method (Happy Wan) with two ready-made characters. Read it for the shape: vow, battle, silence, goddess, fall, the long last shot. Its joke is a known one, so viewers understood it but guessed it early: dig for what only your people would do.",
+ "tone": "An everyday moment at home played as an epic final battle, completely straight, which makes it funny.",
+ "wear": {
+  "dan": "everyday",
+  "noa": "everyday"
+ },
+ "images": [
+  {
+   "id": "room",
+   "file": "fig/room.png",
+   "is": "the living room in the evening, empty"
+  },
+  {
+   "id": "ending",
+   "file": "fig/ending.png",
+   "is": "the last scene on the sofa at night"
+  }
+ ],
+ "exclude": "No food and no food cards appear before 10 seconds. The sushi card is the first of the three cards. Noa is never angry.",
+ "music": {
+  "battle": "Instrumental anime battle score: tense strings and taiko, then a heroic brass summoning theme, building to a frantic full orchestra climax at the end. No vocals.",
+  "divine": "Instrumental anime score. Starts immediately at full power with a huge wordless choir and orchestra swell, divine, for 5 seconds, then turns into light comic pizzicato and a soft celesta, sustained until the end."
+ },
+ "shots": [
+  {
+   "s": 4,
+   "who": "narrator",
+   "room": "home",
+   "tag": "[deep, epic, solemn anime narrator]",
+   "act": "A wide shot of the living room in the evening ({room}). Dan and Noa sit at the two ends of the sofa, each holding a phone, lit by the warm lamp. An unseen male narrator speaks; both mouths stay shut.",
+   "ja": "金曜の夜。最大の決断が迫る。",
+   "sub": "Friday night\nThe greatest decision of all"
+  },
+  {
+   "s": 3,
+   "who": "dan",
+   "room": "home",
+   "tag": "[serious, determined]",
+   "act": "a close-up of Dan turning to Noa, jaw set, eyes sharp, a thin blue aura around him.",
+   "ja": "何、食べたい？",
+   "sub": "What do you want to eat?"
+  },
+  {
+   "s": 3,
+   "who": "noa",
+   "room": "home",
+   "tag": "[sweet, relaxed, smiling]",
+   "act": "a close-up of Noa on the sofa, smiling sweetly, hands around a mug of tea.",
+   "ja": "なんでもいいよ。",
+   "sub": "Anything is fine"
+  },
+  {
+   "s": 3.4,
+   "who": "dan",
+   "room": "home",
+   "tag": "[shouting with full power, casting a spell]",
+   "act": "a low angle of Dan standing up, the background replaced by radial purple speed lines, three glowing golden cards floating in a circle in front of him: a sushi card, a pizza card and a burger card. He thrusts one hand forward and shouts.",
+   "ja": "寿司！ピザ！バーガー！",
+   "sub": "Sushi! Pizza! Burgers!"
+  },
+  {
+   "s": 2.6,
+   "who": "noa",
+   "room": "home",
+   "tag": "[thinking, unimpressed hum]",
+   "act": "a close-up of Noa tilting her head, eyes half closed, a calm little hum. Behind her the three golden cards crack.",
+   "ja": "うーん、違うかな。",
+   "sub": "Hmm... not that"
+  },
+  {
+   "s": 2.6,
+   "mark": "silence",
+   "act": "Dan on his knees on the living room rug, the three cards shattering into falling golden glass shards around him, one drop of sweat on his temple. Complete silence."
+  },
+  {
+   "s": 2.8,
+   "who": "dan",
+   "room": "home",
+   "tag": "[small, pleading, close to tears]",
+   "act": "a close-up of Dan, huge glossy wet eyes like a puppy, holding one broken golden shard against his chest.",
+   "ja": "じゃあ、君が決めて。",
+   "sub": "Then... you choose"
+  },
+  {
+   "s": 3,
+   "mark": "divine",
+   "who": "noa",
+   "room": "hall",
+   "tag": "[calm, firm, divine]",
+   "act": "a low angle looking up at Noa standing like a goddess in blazing gold and white light, god rays behind her, calmly raising one finger.",
+   "ja": "お寿司。",
+   "sub": "Sushi"
+  },
+  {
+   "s": 6.6,
+   "who": "narrator",
+   "room": "home",
+   "tag": "[deep, solemn anime narrator]",
+   "wait": 1.4,
+   "act": "the last scene on the sofa at night, exactly as in {ending}. Noa happily eats sushi from an open delivery box with chopsticks. Beside her Dan sits frozen and pale like a statue, holding the cracked golden sushi card in one hand. Hold the picture. An unseen male narrator speaks; both mouths stay shut.",
+   "ja": "彼の、最初の提案だった。",
+   "sub": "It was his very first suggestion"
+  }
+ ],
+ "finish": {
+  "dub": [
+   {
+    "line": 9,
+    "mute": [
+     27.3,
+     31
+    ],
+    "at": 27.56
+   }
+  ]
+ }
+}

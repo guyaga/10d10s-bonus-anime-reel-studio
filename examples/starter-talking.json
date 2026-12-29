@@ -1,0 +1,25 @@
+{
+ "title": "",
+ "tone": "An everyday moment at home played as an epic final battle, completely straight, which makes it funny.",
+ "wear": {
+  "dan": "everyday",
+  "noa": "everyday"
+ },
+ "images": [
+  {"id": "room", "file": "fig/room.png", "is": "the place, empty"},
+  {"id": "ending", "file": "fig/ending.png", "is": "the last scene, with everybody in place"}
+ ],
+ "exclude": "",
+ "music": {
+  "battle": "Instrumental anime battle score: ..., building to a frantic full orchestra climax at the end. No vocals.",
+  "divine": "Instrumental anime score. Starts immediately at full power with a huge wordless choir and orchestra swell, divine, for 5 seconds, then ... until the end."
+ },
+ "shots": [
+  {"s": 4, "act": "A wide shot of the room ({room}). ... An unseen male narrator speaks; every mouth stays shut.", "who": "narrator", "room": "home", "tag": "[deep, epic, solemn anime narrator]", "ja": "", "sub": ""},
+  {"s": 4, "act": "a low angle of Dan ..., the background replaced by radial purple speed lines. He screams.", "who": "dan", "room": "home", "tag": "[screaming with full power, anime battle cry]", "ja": "", "sub": ""},
+  {"s": 3, "mark": "silence", "act": "... Complete silence."},
+  {"s": 3.2, "mark": "divine", "act": "a low angle looking up at Noa towering like a goddess in blazing gold and white light, god rays behind her.", "who": "noa", "room": "hall", "tag": "[calm, firm, divine]", "ja": "", "sub": ""},
+  {"s": 8, "act": "the last scene exactly as in {ending}. ... Hold the picture.", "who": "noa", "room": "home", "tag": "", "ja": "", "sub": ""}
+ ],
+ "finish": {}
+}

@@ -1,0 +1,122 @@
+{
+ "dan": {
+  "name": "Dan",
+  "name_he": "דן",
+  "kind": "person",
+  "look": "a man of about 35, short messy black hair, light stubble, brown eyes",
+  "wears": "a navy blue hoodie, grey sweatpants, white socks",
+  "voice": "pNInz6obpgDQGcFmaJgB",
+  "line": "The hero who overreacts to everything",
+  "line_he": "הגיבור שמגזים בכול"
+ },
+ "noa": {
+  "name": "Noa",
+  "name_he": "נועה",
+  "kind": "person",
+  "look": "a woman of about 33, long wavy brown hair in a loose bun, green eyes",
+  "wears": "an oversized cream knit sweater, black leggings, white sneakers",
+  "voice": "EXAVITQu4vr4xnSDxMaL",
+  "line": "The calm one who is always right",
+  "line_he": "הרגועה שתמיד צודקת"
+ },
+ "amir": {
+  "name": "Amir",
+  "name_he": "אמיר",
+  "kind": "person",
+  "look": "a big broad man of about 45, shaved head, thick black beard with grey in it, round glasses, warm brown skin",
+  "wears": "a mustard yellow cardigan over a white T-shirt, brown corduroy trousers, slippers",
+  "voice": "JBFqnCBsd6RMkjVDRZzb",
+  "line": "The gentle giant with a secret plan",
+  "line_he": "ענק עדין עם תוכנית סודית"
+ },
+ "maya": {
+  "name": "Maya",
+  "name_he": "מאיה",
+  "kind": "person",
+  "look": "a woman of about 28, big curly black hair, dark brown skin, freckles, bright amber eyes, gold earrings",
+  "wears": "a turquoise bomber jacket, white T-shirt, high-waist jeans, orange sneakers",
+  "voice": "XB0fDUnXU5powFXDhCwa",
+  "line": "Fast, loud, already three steps ahead",
+  "line_he": "מהירה, רועשת, תמיד שלושה צעדים קדימה"
+ },
+ "yosef": {
+  "name": "Grandpa Yosef",
+  "name_he": "סבא יוסף",
+  "kind": "person",
+  "look": "a small wiry man of about 74, white moustache, bushy white eyebrows, tanned wrinkled face, grey flat cap",
+  "wears": "a checked shirt, burgundy knitted vest, beige trousers with braces, brown shoes",
+  "voice": "JBFqnCBsd6RMkjVDRZzb",
+  "line": "The old master. He has seen everything",
+  "line_he": "המאסטר הזקן. הוא כבר ראה הכול"
+ },
+ "ruth": {
+  "name": "Grandma Ruth",
+  "name_he": "סבתא רות",
+  "kind": "person",
+  "look": "a sturdy woman of about 70, short curly silver hair, red reading glasses on a chain, sharp blue eyes",
+  "wears": "a purple floral dress, a white apron, comfortable shoes",
+  "voice": "pFZP5JQG7iQjIQuC4Bku",
+  "line": "Her weapon is one more plate of food",
+  "line_he": "הנשק שלה הוא עוד צלחת אוכל"
+ },
+ "leo": {
+  "name": "Leo",
+  "name_he": "ליאו",
+  "kind": "person",
+  "look": "a lanky teenage boy of about 16, bleached blond fringe over one eye, bored half-closed grey eyes, big black headphones around his neck",
+  "wears": "an oversized black T-shirt with a white lightning shape, baggy cargo trousers, red skate shoes",
+  "voice": "nPczCjzI2devNBz1zQrb",
+  "line": "Speaks one word a day",
+  "line_he": "מדבר מילה אחת ביום"
+ },
+ "lia": {
+  "name": "Lia",
+  "name_he": "ליה",
+  "kind": "child",
+  "look": "a girl of about 8, two dark brown pigtails with yellow ribbons, a missing front tooth, huge confident brown eyes",
+  "wears": "a red dungaree dress over a striped long-sleeved shirt, white tights, blue boots",
+  "voice": "pFZP5JQG7iQjIQuC4Bku",
+  "line": "Runs the house like a general",
+  "line_he": "מנהלת את הבית כמו גנרלית"
+ },
+ "tom": {
+  "name": "Tom",
+  "name_he": "תום",
+  "kind": "child",
+  "look": "a toddler boy of about 2, fluffy ginger hair, round cheeks, big blue eyes, two tiny teeth",
+  "wears": "a green dinosaur sweatshirt, grey soft trousers, little yellow socks",
+  "voice": "pFZP5JQG7iQjIQuC4Bku",
+  "line": "Small, silent, all-powerful",
+  "line_he": "קטן, שקט, כל־יכול"
+ },
+ "victor": {
+  "name": "Victor",
+  "name_he": "ויקטור",
+  "kind": "person",
+  "look": "a tall man of about 55, slicked-back silver hair, sharp cheekbones, thin black moustache, cold blue eyes",
+  "wears": "a charcoal three-piece suit, a dark red tie, polished black shoes",
+  "voice": "nPczCjzI2devNBz1zQrb",
+  "line": "The boss, the neighbour, the final villain",
+  "line_he": "הבוס, השכן, הנבל האחרון"
+ },
+ "mochi": {
+  "name": "Mochi",
+  "name_he": "מוצ'י",
+  "kind": "animal",
+  "look": "an old fat grey tabby cat with a torn left ear, a white chin, a scar over one eyebrow and half-closed wise yellow eyes",
+  "wears": "",
+  "voice": "nPczCjzI2devNBz1zQrb",
+  "line": "An old ninja in a cat's body. A perfect narrator",
+  "line_he": "נינג'ה זקן בגוף של חתול. מספר סיפורים מושלם"
+ },
+ "biscuit": {
+  "name": "Biscuit",
+  "name_he": "ביסקוויט",
+  "kind": "animal",
+  "look": "a small round corgi with orange and white fur, huge ears, very short legs, a blue collar and a permanently hopeful smile",
+  "wears": "",
+  "voice": "pNInz6obpgDQGcFmaJgB",
+  "line": "Loyal to whoever holds the food",
+  "line_he": "נאמן למי שמחזיק את האוכל"
+ }
+}

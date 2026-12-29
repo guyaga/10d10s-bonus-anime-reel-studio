@@ -1,0 +1,43 @@
+{
+ "title": "",
+ "method": "narrated",
+ "direction": "[how the storyteller speaks: age, pace, mood]",
+ "wear": {
+  "mochi": "everyday"
+ },
+ "cues": {
+  "open": "",
+  "battle": "",
+  "end": ""
+ },
+ "shots": [
+  {
+   "id": "01",
+   "s": 3.5,
+   "cast": [
+    "mochi"
+   ],
+   "cue": "open",
+   "who": "mochi",
+   "ja": "",
+   "sub": "",
+   "act": "the picture: place, light, two or three colours, angle, who is where, what each hand does",
+   "motion": "what moves, how the camera moves. Sound: ..."
+  },
+  {
+   "id": "02",
+   "s": 6,
+   "cast": [
+    "mochi"
+   ],
+   "cue": "end",
+   "who": "mochi",
+   "wait": 1.4,
+   "ja": "",
+   "sub": "",
+   "act": "",
+   "motion": ""
+  }
+ ],
+ "finish": {}
+}

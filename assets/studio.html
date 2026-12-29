@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Anime reel studio</title>
+<meta name="claude:search" content="A studio page for planning a short vertical anime reel. Pick a story starter or write one, choose characters from a wall of anime portraits, watch the moving storyboard, edit subtitles, approve or send back each picture, then send the choices to Claude. Looks like a printed manga in black, white and red.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Rubik:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#111,#f4f4f4);--soft:light-dark(#efefef,#222);--mut:light-dark(#555,#b5b5b5);--red:#d9201a;--line:light-dark(#111,#f4f4f4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,Arial,sans-serif;overflow-x:clip;padding-bottom:84px}
+.in{max-width:1240px;margin:auto;padding:0 clamp(16px,4vw,48px)}
+header{background:var(--red);color:#fff;overflow:hidden}
+header .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:end;min-height:300px}
+header h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 10px;font-weight:900}
+header p{margin:0 0 28px;max-width:44ch;font-size:17px}
+.jp{font:400 clamp(26px,3.6vw,40px)/1 "Dela Gothic One",sans-serif;margin:28px 0 14px}
+.wall{display:flex;gap:8px;align-self:stretch;transform:skewX(-8deg);margin:-10px -30px -10px 0}
+[dir=rtl] .wall{transform:skewX(8deg);margin:-10px 0 -10px -30px}
+.wall i{flex:1;background:center 20%/cover;border:3px solid #111}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:3px solid var(--line)}
+nav .in{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;padding:12px 14px;min-height:44px}
+nav a[aria-current]{background:var(--ink);color:var(--bg)}
+nav button{margin-inline-start:auto;flex:none}
+section{padding-top:36px}section[hidden]{display:none}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 6px;font-weight:900}
+h3{font-size:19px;margin:28px 0 10px}
+.lead{color:var(--mut);margin:0 0 20px;max-width:68ch}
+button,input,textarea,select{font:inherit;color:inherit}
+button{min-height:44px;border:2px solid var(--line);background:var(--bg);padding:8px 16px;font-weight:700;cursor:pointer}
+button:hover{background:var(--soft)}button.go{background:var(--red);border-color:var(--red);color:#fff}button.go:hover{background:#b51813}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input,textarea,select{width:100%;border:2px solid var(--line);background:var(--bg);padding:10px 12px;min-height:44px;border-radius:0}
+textarea{resize:vertical}label{display:block;font-weight:700;margin:0 0 6px}label small{display:block;font-weight:400;color:var(--mut);font-size:14px}
+.starts{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.starts button{text-align:start;display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;padding:0;align-items:stretch;font-weight:400}
+.starts span{padding:10px 10px 12px 0}[dir=rtl] .starts span{padding:10px 0 12px 10px}.starts b{display:block;font-size:18px}
+.starts i{background:center 20%/cover;min-height:112px}
+[aria-pressed=true]{outline:5px solid var(--red);outline-offset:-2px}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.wide{grid-column:1/-1}
+.cast{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.ch{padding:0;text-align:start;display:flex;flex-direction:column;font-weight:400}
+.ch img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 20%;display:block;border-bottom:2px solid var(--line)}
+.ch div{flex:1;padding:8px 10px 10px;font-size:14px;line-height:1.35}.ch b{font-size:17px;display:block}
+.ch[aria-pressed=true] div{background:var(--red);color:#fff}
+.row{display:grid;grid-template-columns:64px repeat(2,minmax(0,1fr)) auto;gap:12px;align-items:end;padding:12px 0;border-bottom:1px solid var(--line)}
+.row img,.row .ph{width:64px;height:76px;object-fit:cover;background:var(--soft);display:block}
+.own{background:var(--soft);padding:18px;margin-top:22px}
+.play{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:32px;align-items:center;margin-bottom:30px}
+.phone{position:relative;aspect-ratio:9/16;background:#000;border:4px solid var(--line);overflow:hidden;padding:0;width:100%}
+.phone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cap{position:absolute;inset-inline:8px;bottom:9%;text-align:center;color:#fff;font-weight:900;font-size:17px;line-height:1.25;text-shadow:0 0 4px #000,0 0 4px #000,0 0 4px #000,0 2px 3px #000;white-space:pre-line}
+.cap b{display:block;color:#ffe135;font-weight:900}
+.big{position:absolute;inset:0;margin:auto;width:76px;height:76px;border-radius:50%;background:var(--red);display:grid;place-items:center}
+.big::after{content:"";border:14px solid transparent;border-left:22px solid #fff;margin-left:20px}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px 16px}
+.shot{border:3px solid var(--line);display:flex;flex-direction:column}
+.shot figure{margin:0;position:relative;background:var(--soft);aspect-ratio:4/5;overflow:hidden}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
+.no{position:absolute;top:0;inset-inline-start:0;background:var(--ink);color:var(--bg);font-weight:900;padding:4px 12px}
+.shot .b{padding:12px;display:grid;gap:10px;flex:1;align-content:start}
+.shot p{margin:0;font-size:14px;color:var(--mut)}.shot p.ja{font-weight:700;font-size:16px;color:var(--ink)}
+.st{display:grid;grid-template-columns:repeat(3,1fr)}.st button{padding:6px 2px;font-size:14px;margin-inline-end:-2px}
+.st .y[aria-pressed=true]{background:#0a7a3d;color:#fff;outline:0}.st .r[aria-pressed=true]{background:var(--red);color:#fff;outline:0}.st .x[aria-pressed=true]{background:#777;color:#fff;outline:0}
+.shot.cut figure,.shot.cut .ja{opacity:.35}
+.mv{position:absolute;top:0;inset-inline-end:0;display:flex}.mv button{padding:0;width:44px}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:3px solid var(--line)}.sum div{padding:18px;border-inline-end:1px solid var(--line)}.sum strong{display:block;font-size:40px;line-height:1;font-weight:900}
+.bar{position:fixed;bottom:0;inset-inline:0;background:var(--ink);color:var(--bg);z-index:6}
+.bar .in{display:flex;gap:14px;align-items:center;justify-content:space-between;padding-block:10px}
+.bar button{color:var(--ink)}
+.done{background:#0a7a3d;color:#fff;padding:18px;font-size:18px;font-weight:700;margin-top:18px}
+.note{font-size:14px;color:var(--mut)}
+@media(max-width:720px){nav a{padding:12px 9px;font-size:15px}nav button{padding:8px 10px;font-size:15px}header .in{grid-template-columns:minmax(0,1fr);min-height:0}.wall{height:150px;margin:0 -30px -10px}[dir=rtl] .wall{margin:0 -30px -10px}header p{margin-bottom:8px}.form,.play{grid-template-columns:minmax(0,1fr)}.phone{max-width:280px;margin:auto}.row{grid-template-columns:64px minmax(0,1fr)}.row>:nth-child(n+3){grid-column:1/-1}.cast{grid-template-columns:repeat(2,minmax(0,1fr))}.sum strong{font-size:30px}.sum div{padding:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<div id="app"></div>
+<script>{
+const S=/*STATE*/null,TOKEN='__TOKEN__';
+const T={en:{
+h:'Your life, as an anime',p:'A tiny everyday problem, told as the final battle. Pick a story and a cast, then approve the storyboard. Nothing here costs money.',
+demo:'This is a sample. Click everything: it shows how your own reel will be planned.',
+story:'Story',cast:'Cast',board:'Storyboard',send:'Send',other:'עברית',
+sh:'What is the story?',sl:'Start from one of these, or write your own. The best ones happened at your home this week.',
+own:'Tell it in your own words',ownp:'He always says "five more minutes". Last night it was forty.',
+f_what:['What happens?','One small situation, in a sentence or two'],f_care:['Why does it matter to them?','A promise, an old request, a running joke'],f_typ:['What is so typical of them?','A habit, a hobby, a saying. The punchline comes from here'],f_end:['Do you already have an ending?','Not a must. Claude will offer three'],f_off:['Anything to leave out?','Names, places, subjects'],
+f_lang:['Second subtitle language','Japanese is always the first line'],f_len:['Length','Short ones are shared more'],f_eng:['Where will the video be made?','All three run Kling 4.5'],
+langs:{en:'English',he:'Hebrew',es:'Spanish',fr:'French',ar:'Arabic',ru:'Russian',de:'German',pt:'Portuguese'},lens:{20:'about 20 seconds',30:'about 30 seconds',45:'about 45 seconds'},engs:{'':'Not sure, help me choose',fal:'fal.ai key',higgsfield:'Higgsfield credits',kling:'A Kling account'},
+ch:'Who is in it?',cl:'Tap to add. Two or three characters are enough, and one of them can tell the story.',yours:'In this reel',none:'Nobody yet. Tap a face above, or add your own below.',
+role:'Part in the story',name:'Name in the reel',roles:{'':'Choose a part','storyteller':'Tells the story','hero':'Overreacts to everything','calm one':'Calm, always right','villain':'The rival','side':'Small part'},rm:'Remove',
+mk:'Add your own character',mkl:'From photos: Claude will ask you for 2 or 3 photos on your computer. Do not upload them here. Only people who agreed to it.',mkn:'Name',mks:'How do we draw it?',src:{photos:'From photos',description:'From a description'},mkd:'Look, age, clothes, and what is special about it',mkp:'My brother, 40, always in football shirts',add:'Add to the reel',
+bh:'The storyboard',bl:'These pictures become the video, so this is the moment to be picky. Fix words freely, approve what you like, and say what is wrong with the rest.',nb:'No storyboard yet. Send your story and cast to Claude. It writes the script with you, draws the pictures, and this page opens again with them.',play:'Play the storyboard',playl:'Pictures only, with the real timing. The movement comes later.',playa:'With the real voices and music. The movement comes later.',
+sub:'Subtitle',why:'What to change?',whyp:'The cat should look at her',ok:'Approve',redo:'Redraw',cut:'Take out',allok:'Approve all the rest',up:'Earlier',down:'Later',sec:'s',say:'says',nol:'No words in this shot',
+zh:'Send it to Claude',zl:'Claude takes over your choices, asks what is still missing, and tells you the price before anything paid.',n1:'characters',n2:'shots approved',n3:'to redraw',btn:'Send to Claude',copy:'Copy for Claude',
+sent:'Sent. Go back to Claude, it is already reading your choices.',copied:'Copied. Paste it to Claude in the chat.',manual:'Copy this text and paste it to Claude:',saved:'Saved',saving:'Saving…',local:'Kept on this page',fail:'Not saved. Use "Copy for Claude".',next:'Next'},
+he:{
+h:'החיים שלכם, כאנימה',p:'בעיה קטנה מהבית, מסופרת כמו הקרב האחרון. בוחרים סיפור ודמויות, ואז מאשרים את הסטוריבורד. שום דבר כאן לא עולה כסף.',
+demo:'זו דוגמה. אפשר ללחוץ על הכול ולראות איך מתכננים את הרילס שלכם.',
+story:'סיפור',cast:'דמויות',board:'סטוריבורד',send:'שליחה',other:'English',
+sh:'מה הסיפור?',sl:'מתחילים מאחד מאלה, או כותבים סיפור משלכם. הכי טובים הם אלה שקרו אצלכם השבוע בבית.',
+own:'ספרו במילים שלכם',ownp:'הוא תמיד אומר "עוד חמש דקות". אתמול זה היה ארבעים.',
+f_what:['מה קורה?','מצב קטן אחד, במשפט או שניים'],f_care:['למה זה חשוב להם?','הבטחה, בקשה ישנה, בדיחה קבועה'],f_typ:['מה הכי אופייני להם?','הרגל, תחביב, משפט קבוע. מכאן מגיע הפאנץ\''],f_end:['כבר יש לכם סוף?','לא חובה. Claude יציע שלושה'],f_off:['יש משהו שלא רוצים להראות?','שמות, מקומות, נושאים'],
+f_lang:['שפת הכתוביות השנייה','השורה הראשונה תמיד ביפנית'],f_len:['אורך','סרטונים קצרים משותפים יותר'],f_eng:['איפה מייצרים את הווידאו?','שלושתם מריצים Kling 4.5'],
+langs:{he:'עברית',en:'אנגלית',es:'ספרדית',fr:'צרפתית',ar:'ערבית',ru:'רוסית',de:'גרמנית',pt:'פורטוגזית'},lens:{20:'בערך 20 שניות',30:'בערך 30 שניות',45:'בערך 45 שניות'},engs:{'':'לא בטוחים, תעזרו לי לבחור',fal:'מפתח של fal.ai',higgsfield:'קרדיטים של Higgsfield',kling:'חשבון Kling'},
+ch:'מי משתתף?',cl:'לוחצים כדי להוסיף. שתיים או שלוש דמויות מספיקות, ואחת מהן יכולה לספר את הסיפור.',yours:'ברילס הזה',none:'עדיין אין אף אחד. לחצו על פנים למעלה, או הוסיפו דמות משלכם למטה.',
+role:'התפקיד בסיפור',name:'השם ברילס',roles:{'':'בחרו תפקיד','storyteller':'מספר את הסיפור','hero':'מגזים בכול','calm one':'רגוע ותמיד צודק','villain':'היריב','side':'תפקיד קטן'},rm:'הסרה',
+mk:'דמות משלכם',mkl:'מתמונות: Claude יבקש מכם 2 או 3 תמונות מהמחשב. לא מעלים אותן כאן. רק אנשים שהסכימו לזה.',mkn:'שם',mks:'איך מציירים?',src:{photos:'לפי תמונות',description:'לפי תיאור'},mkd:'מראה, גיל, בגדים, ומה מיוחד',mkp:'אח שלי, בן 40, תמיד עם חולצת כדורגל',add:'הוספה לרילס',
+bh:'הסטוריבורד',bl:'התמונות האלה הופכות לווידאו, אז זה הרגע להיות בררנים. משנים מילים חופשי, מאשרים מה שאהבתם, וכותבים מה לא טוב בשאר.',nb:'עדיין אין סטוריבורד. שלחו ל-Claude את הסיפור והדמויות. הוא יכתוב איתכם את התסריט, יצייר את התמונות, והעמוד הזה ייפתח שוב יחד איתן.',play:'הפעלת הסטוריבורד',playl:'רק תמונות, בקצב האמיתי. התנועה מגיעה אחר כך.',playa:'עם הקולות והמוזיקה האמיתיים. התנועה מגיעה אחר כך.',
+sub:'כתובית',why:'מה לשנות?',whyp:'שהחתול יסתכל עליה',ok:'מאושר',redo:'לצייר שוב',cut:'להוציא',allok:'לאשר את כל השאר',up:'מוקדם יותר',down:'מאוחר יותר',sec:'שנ\'',say:'',nol:'אין מילים בשוט הזה',
+zh:'שולחים ל-Claude',zl:'Claude לוקח את הבחירות שלכם, שואל מה עוד חסר, ואומר את המחיר לפני כל דבר בתשלום.',n1:'דמויות',n2:'שוטים מאושרים',n3:'לציור מחדש',btn:'שליחה ל-Claude',copy:'העתקה ל-Claude',
+sent:'נשלח. חזרו ל-Claude, הוא כבר קורא את הבחירות שלכם.',copied:'הועתק. הדביקו ל-Claude בצ\'אט.',manual:'העתיקו את הטקסט הזה והדביקו ל-Claude:',saved:'נשמר',saving:'שומר…',local:'נשמר בעמוד',fail:'לא נשמר. השתמשו ב"העתקה ל-Claude".',next:'הבא'}};
+const $=q=>document.querySelector(q),esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const by=Object.fromEntries(S.chars.map(c=>[c.id,c])),server=TOKEN&&!TOKEN.startsWith('__')&&location.hostname==='127.0.0.1';
+let db=null,timer=0,msg='',tab='story',playing=0,raf=0;const audio=S.audio?new Audio(S.audio):null;
+const fresh=()=>({v:1,rev:S.rev,ui:S.lang==='he'||/^(he|iw)/.test(navigator.language)?'he':'en',story:{starter:'',what:'',care:'',typical:'',ending:'',avoid:'',sub_lang:S.lang,length:'30',engine:''},cast:S.cast.map(c=>({...c})),shots:S.shots.map(s=>({id:s.id,status:'',sub:s.sub,note:''}))});
+function merge(p){const f=fresh();if(!p||p.v!==1)return f;if(p.rev===S.rev){const{sent,...q}=p;return{...f,...q}}const old=Object.fromEntries((p.shots||[]).map(s=>[s.id,s]));
+ // new pictures start unapproved; an approved shot stays approved, the words always come from the project
+ const ord=(p.shots||[]).map(s=>s.id).filter(i=>S.shots.some(x=>x.id===i)&&old[i].status!=='cut');const ids=[...f.shots].sort((a,b)=>{const x=ord.indexOf(a.id),y=ord.indexOf(b.id);return x<0||y<0?0:x-y});
+ return{...f,ui:p.ui||f.ui,story:{...f.story,...p.story},cast:p.cast?.length?p.cast:f.cast,shots:ids.map(s=>({...s,status:old[s.id]?.status==='ok'?'ok':''}))}}
+let D=merge(S.picks);
+const t=()=>T[D.ui],nm=c=>D.ui==='he'?(c.name_he||c.name):c.name,shot=i=>S.shots.find(s=>s.id===i);
+const opts=(o,v)=>Object.entries(o).map(([k,x])=>`<option value="${esc(k)}"${k===String(v)?' selected':''}>${esc(x)}</option>`).join('');
+const field=(k,key,tag='textarea',o)=>{const[a,b]=t()['f_'+key];return `<div><label for="f-${k}">${a}<small>${b}</small></label>${tag==='select'?`<select id="f-${k}" data-s="${k}">${opts(o,D.story[k])}</select>`:`<textarea id="f-${k}" data-s="${k}" rows="2" dir="auto"${k==='what'?` placeholder="${esc(t().ownp)}"`:''}>${esc(D.story[k])}</textarea>`}</div>`};
+const V={
+story:()=>`<h2>${t().sh}</h2><p class="lead">${t().sl}</p><div class="starts">${S.starters.map(s=>`<button data-start="${s.id}" aria-pressed="${D.story.starter===s.id}"><i style="background-image:url(${by[s.cast[0]]?.face||''})"></i><span><b>${esc(s[D.ui][0])}</b>${esc(s[D.ui][1])}</span></button>`).join('')}</div>
+<h3>${t().own}</h3><div class="form"><div class="wide">${field('what','what')}</div>${field('care','care')}${field('typical','typ')}${field('ending','end')}${field('avoid','off')}${field('sub_lang','lang','select',t().langs)}${field('length','len','select',t().lens)}${field('engine','eng','select',t().engs)}</div><h3></h3><button class="go" data-tab="cast">${t().next}: ${t().cast}</button>`,
+cast:()=>`<h2>${t().ch}</h2><p class="lead">${t().cl}</p><div class="cast">${S.chars.map(c=>`<button class="ch" data-ch="${esc(c.id)}" aria-pressed="${D.cast.some(x=>x.id===c.id)}"><img alt="" src="${c.face}"><div><b>${esc(nm(c))}</b>${esc(D.ui==='he'?c.line_he||'':c.line)}</div></button>`).join('')}</div>
+<h3>${t().yours}</h3>${D.cast.length?D.cast.map((c,i)=>`<div class="row">${by[c.id]?`<img alt="" src="${by[c.id].face}">`:'<span class="ph"></span>'}<div><label for="n-${i}">${t().name}</label><input id="n-${i}" data-c="${i}" data-f="name" dir="auto" value="${esc(c.name)}"></div><div><label for="r-${i}">${t().role}</label><select id="r-${i}" data-c="${i}" data-f="role">${opts(t().roles,c.role||'')}</select></div><button data-rm="${i}">${t().rm}</button></div>`).join(''):`<p>${t().none}</p>`}
+<form class="own" id="mk"><h3 style="margin-top:0">${t().mk}</h3><p class="note">${t().mkl}</p><div class="form"><div><label for="mk-n">${t().mkn}</label><input id="mk-n" required dir="auto"></div><div><label for="mk-s">${t().mks}</label><select id="mk-s">${opts(t().src,'photos')}</select></div><div class="wide"><label for="mk-d">${t().mkd}</label><textarea id="mk-d" rows="2" dir="auto" placeholder="${esc(t().mkp)}"></textarea></div></div><p></p><button>${t().add}</button></form><h3></h3><button class="go" data-tab="${S.shots.length?'board':'send'}">${t().next}: ${S.shots.length?t().board:t().send}</button>`,
+board:()=>!S.shots.length?`<h2>${t().bh}</h2><p class="lead">${t().nb}</p><button class="go" data-tab="send">${t().next}: ${t().send}</button>`:`<div class="play"><button class="phone" id="phone" aria-label="${esc(t().play)}"><img alt="" src="${shot(D.shots[0].id).pic||''}"><span class="cap"></span><span class="big"></span></button><div><h2>${t().bh}${S.title?': '+esc(S.title):''}</h2><p class="lead">${t().bl}</p><p><strong>${t().play}.</strong> ${audio?t().playa:t().playl}</p><button data-all>${t().allok}</button></div></div>
+<div class="shots">${D.shots.map((d,i)=>{const s=shot(d.id);return `<article class="shot ${d.status==='cut'?'cut':''}"><figure>${s.pic?`<img alt="${esc(s.act)}" src="${s.pic}">`:''}<span class="no">${i+1}<span style="font-weight:400"> · ${s.s} ${t().sec}</span></span>${S.method==='narrated'?`<span class="mv"><button data-mv="${i},-1" aria-label="${t().up}"${i?'':' disabled'}>${D.ui==='he'?'›':'‹'}</button><button data-mv="${i},1" aria-label="${t().down}"${i<D.shots.length-1?'':' disabled'}>${D.ui==='he'?'‹':'›'}</button></span>`:''}</figure><div class="b">${s.ja?`<p class="ja" lang="ja" dir="ltr">${esc(s.ja)}</p><div><label for="s-${d.id}">${t().sub} <span style="font-weight:400">(${esc(s.who)})</span></label><textarea id="s-${d.id}" rows="2" dir="auto" data-shot="${i}" data-f="sub">${esc(d.sub)}</textarea></div>`:`<p>${t().nol}</p>`}<div class="st">${[['ok','y'],['redo','r'],['cut','x']].map(([k,c])=>`<button class="${c}" data-st="${i},${k}" aria-pressed="${d.status===k}">${t()[k]}</button>`).join('')}</div>${d.status==='redo'||d.note?`<div><label for="w-${d.id}">${t().why}</label><textarea id="w-${d.id}" rows="2" dir="auto" data-shot="${i}" data-f="note" placeholder="${esc(t().whyp)}">${esc(d.note)}</textarea></div>`:''}</div></article>`}).join('')}</div><h3></h3><button class="go" data-tab="send">${t().next}: ${t().send}</button>`,
+send:()=>`<h2>${t().zh}</h2><p class="lead">${t().zl}</p><div class="sum"><div><strong>${D.cast.length}</strong>${t().n1}</div><div><strong>${D.shots.filter(s=>s.status==='ok').length}/${D.shots.filter(s=>s.status!=='cut').length}</strong>${t().n2}</div><div><strong>${D.shots.filter(s=>s.status==='redo').length}</strong>${t().n3}</div></div><h3></h3><p>${server||db?`<button class="go" id="send">${t().btn}</button> `:''}<button id="copy"${server||db?'':' class="go"'}>${t().copy}</button></p><div id="out" role="status"></div>`};
+function draw(){stop();const he=D.ui==='he';document.documentElement.lang=D.ui;document.documentElement.dir=he?'rtl':'ltr';const tabs=['story','cast','board','send'];
+const wall=S.shots.filter(s=>s.pic).map(s=>s.pic);const w=(wall.length>3?wall:S.chars.map(c=>c.face)).filter((x,i)=>i%2===0).slice(0,4);
+$('#app').innerHTML=`<header><div class="in"><div><div class="jp" lang="ja" dir="ltr">日常、最終決戦</div><h1>${t().h}</h1><p>${t().p}</p>${S.demo?`<p><strong>${t().demo}</strong></p>`:''}</div><div class="wall" aria-hidden="true">${w.map(x=>`<i style="background-image:url(${x})"></i>`).join('')}</div></div></header><nav><div class="in">${tabs.map(k=>`<a href="#${k}"${k===tab?' aria-current="page"':''}>${t()[k]}</a>`).join('')}<button id="ui" lang="${he?'en':'he'}">${t().other}</button></div></nav><main class="in"><section>${V[tab]()}</section></main><div class="bar"><div class="in"><span id="msg">${msg}</span><button data-tab="send">${t().send}</button></div></div>`}
+const say=m=>{msg=m;const e=$('#msg');if(e)e.textContent=m};
+const post=async j=>{if(server){const r=await fetch('/save',{method:'POST',headers:{'X-Studio':TOKEN},body:JSON.stringify(j)});if(!r.ok)throw 0}else if(db)await db.doc('picks/current').set(JSON.parse(JSON.stringify(j)))};
+function save(){try{localStorage.setItem('ars-'+(S.reel||'new'),JSON.stringify(D))}catch(e){}clearTimeout(timer);if(!server&&!db)return say(t().local);say(t().saving);timer=setTimeout(()=>post(D).then(()=>say(t().saved),()=>say(t().fail)),600)}
+function go(k,push=1){tab=V[k]?k:'story';if(push&&location.hash!=='#'+tab)location.hash=tab;draw();const n=$('nav');if(push&&scrollY>n.offsetTop)scrollTo(0,n.offsetTop)}
+// the moving storyboard
+function stop(){cancelAnimationFrame(raf);playing=0;audio?.pause()}
+function play(){const L=D.shots.filter(d=>d.status!=='cut'),same=audio&&L.length===S.shots.length&&L.every((d,i)=>d.id===S.shots[i].id);const start=performance.now(),im=$('#phone img'),cap=$('#phone .cap');$('#phone .big').hidden=true;$('#phone .big').style.display='none';playing=1;if(same){audio.currentTime=0;audio.play().catch(()=>{})}let cur=-1;
+ const f=()=>{let x=same&&!audio.paused?audio.currentTime:(performance.now()-start)/1000,i=0;while(i<L.length&&x>=shot(L[i].id).s){x-=shot(L[i].id).s;i++}if(i>=L.length||!$('#phone')){stop();const b=$('#phone .big');if(b)b.style.display='';return}const s=shot(L[i].id);if(i!==cur){cur=i;im.src=s.pic||'';cap.textContent=''}im.style.transform=`scale(${1+.08*x/s.s})`;const a=s.a??.3,b=(s.b??s.s-.4)+.35,on=s.ja&&x>=a&&x<b;if(on!==!!cap.textContent){cap.textContent='';if(on){cap.append(s.ja);const e=document.createElement('b');e.dir='auto';e.textContent=L[i].sub;cap.append(e)}}raf=requestAnimationFrame(f)};f()}
+document.addEventListener('click',async e=>{const b=e.target.closest('button,a');if(!b)return;const x=b.dataset;
+if(b.tagName==='A'){e.preventDefault();return go(b.hash.slice(1))}
+if(x.tab)return go(x.tab);
+if(b.id==='ui'){D.ui=D.ui==='he'?'en':'he';save();return draw()}
+if(x.start){const s=S.starters.find(q=>q.id===x.start);D.story.starter=s.id;D.story.what=s[D.ui][0]+': '+s[D.ui][1];if(!D.cast.some(c=>c.own)&&!S.shots.length)D.cast=s.cast.map(i=>({id:i,name:nm(by[i]),role:''}));save();return draw()}
+if(x.ch){const i=D.cast.findIndex(c=>c.id===x.ch);if(i<0)D.cast.push({id:x.ch,name:nm(by[x.ch]),role:''});else D.cast.splice(i,1);save();return draw()}
+if(x.rm){D.cast.splice(+x.rm,1);save();return draw()}
+if(x.st){const[i,k]=x.st.split(',');D.shots[i].status=D.shots[i].status===k?'':k;save();draw();if(k==='redo')document.getElementById('w-'+D.shots[i].id)?.focus({preventScroll:true});return}
+if(x.mv){const[i,n]=x.mv.split(',').map(Number),[s]=D.shots.splice(i,1);D.shots.splice(i+n,0,s);save();return draw()}
+if('all'in x){D.shots.forEach(s=>s.status||(s.status='ok'));save();return draw()}
+if(b.id==='phone')return playing?(stop(),draw()):play();
+if(b.id==='send'){clearTimeout(timer);try{await post({...D,sent:new Date().toISOString()});say(t().saved);$('#out').innerHTML=`<p class="done">${t().sent}</p>`}catch(q){say(t().fail)}}
+if(b.id==='copy'){const j='Anime reel studio picks:\n'+JSON.stringify(D);try{await navigator.clipboard.writeText(j);$('#out').innerHTML=`<p class="done">${t().copied}</p>`}catch(q){$('#out').innerHTML=`<label for="man">${t().manual}</label><textarea id="man" rows="6" readonly dir="ltr"></textarea>`;$('#man').value=j;$('#man').select()}}});
+document.addEventListener('input',e=>{const x=e.target.dataset;if(x.s)D.story[x.s]=e.target.value;else if(x.c)D.cast[x.c][x.f]=e.target.value;else if(x.shot)D.shots[x.shot][x.f]=e.target.value;else return;save()});
+document.addEventListener('submit',e=>{e.preventDefault();const n=$('#mk-n').value.trim();if(!n)return;D.cast.push({id:'own'+Date.now().toString(36),own:true,name:n,source:$('#mk-s').value,desc:$('#mk-d').value.trim(),role:''});save();draw()});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(V[h]&&h!==tab)go(h,0)});
+if(!server&&!S.picks)try{const p=JSON.parse(localStorage.getItem('ars-'+(S.reel||'new')));if(p)D=merge(p)}catch(e){}
+const h=location.hash.slice(1);tab=V[h]?h:(S.shots.length&&!S.demo?'board':'story');
+window.claude?.hot?.snapshot(()=>({D,tab}));
+const boot=d=>{if(d?.D)D=d.D;if(d?.tab)tab=d.tab;draw()};window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+if(!server)(async()=>{try{db=await window.claude?.use?.('db')}catch(e){}if(!db)return;try{const s=await db.doc('picks/current').get();if(s.exists&&!msg){D=merge(s.data())}}catch(e){}if(!document.activeElement||document.activeElement===document.body)draw()})();
+}</script></body></html>

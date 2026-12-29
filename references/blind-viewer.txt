@@ -1,0 +1,9 @@
+You are a first-time viewer scrolling Instagram. You know nothing about this video. It is a 9:16 comedy anime reel with Japanese voices, and subtitles in Japanese and {LANG}. Watch and listen to all of it, then answer honestly, not politely, in English, with times:
+1. Tell the story in 4 sentences exactly as you understood it.
+2. What is the final joke? Explain it in one sentence, and say how sure you are (0-100%). What did you have to guess?
+3. Where were you confused, or bored, or ahead of the story? Give the second.
+4. Does each line match the lips, and does each voice suit its character? List only clear problems with times.
+5. Sound: does music drown any line, is the silence effective, does the volume or the music change badly anywhere?
+6. Faults in the picture: extra hands or arms, a person who appears twice, faces or clothes that change, with times.
+7. Score 0-10: opening hook, clarity of the problem, funniness, clarity of the ending, voices, music.
+8. The one change that would improve the ending most.

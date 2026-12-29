@@ -1,0 +1,38 @@
+{
+ "sub_lang": "en",
+ "logo": "",
+ "engine": "fal",
+ "mochi": {
+  "name": "Mochi",
+  "kind": "animal",
+  "look": "an old fat grey tabby cat with a torn left ear, a white chin, a scar over one eyebrow and half-closed wise yellow eyes",
+  "photos": [],
+  "voice": "nPczCjzI2devNBz1zQrb",
+  "outfits": {
+   "everyday": ""
+  },
+  "from": "library"
+ },
+ "noa": {
+  "name": "Noa",
+  "kind": "person",
+  "look": "a woman of about 33, long wavy brown hair in a loose bun, green eyes",
+  "photos": [],
+  "voice": "EXAVITQu4vr4xnSDxMaL",
+  "outfits": {
+   "everyday": "an oversized cream knit sweater, black leggings, white sneakers"
+  },
+  "from": "library"
+ },
+ "dan": {
+  "name": "Dan",
+  "kind": "person",
+  "look": "a man of about 35, short messy black hair, light stubble, brown eyes",
+  "photos": [],
+  "voice": "pNInz6obpgDQGcFmaJgB",
+  "outfits": {
+   "everyday": "a navy blue hoodie, grey sweatpants, white socks"
+  },
+  "from": "library"
+ }
+}
