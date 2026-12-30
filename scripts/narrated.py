@@ -69,7 +69,7 @@ def board(d,only='',*opt):
         for r in p.map(go,J): print(r,flush=True)
 
 CUT='silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse'
-def say(d,only=''):
+def say(d,only='',*opt):
     P,C,E=episode(d); (d/'v').mkdir(exist_ok=True); L=[s for s in ids(E,only) if s.get('ja')]
     groups={}
     for s in L:
@@ -92,11 +92,10 @@ def say(d,only=''):
             x,y=edge[k],edge[k+1]
             S.ff('-ss',f'{x:.3f}','-to',f'{y:.3f}','-i',f,'-af',CUT+f",atempo={s.get('tempo',1)},loudnorm=I=-16:TP=-1.5",'-ar','48000','-ac','1',d/f'v/{s["id"]}.wav')
     with Pool(2) as p: list(p.map(go,groups.items()))
-    def heard(s):
-        v=d/f'v/{s["id"]}.wav'; h=S.stt(v).get('text') or ''; c=lambda x:re.sub(r'[\W_]','',x); r=difflib.SequenceMatcher(None,c(s['ja']),c(h),False).ratio()
-        return f'{s["id"]} {float(S.probe(v)):.2f}s | {s["ja"]} | heard: {h}'+('   <- CHECK THIS LINE' if r<.7 or len(c(h))>1.35*len(c(s['ja'])) else '')
-    with Pool(3) as p:
-        for r in p.map(heard,L): print(r,flush=True)
+    for s in L:
+        v=d/'v'/(s['id']+'.wav'); print(f'{s["id"]} {float(S.probe(v)):.2f}s | {s["ja"]}',flush=True)
+    # the shared voice check: every line heard back (written / heard / fix); a failing line is recorded again on its own
+    if '--no-check' not in opt: S.voice_check(d,[(s['id'],s['ja']) for s in L])
     _,t=timeline(d,E,False); print(f'the reel is now {t:g} s')
 
 def runs(T):
@@ -189,6 +188,7 @@ def clips(d,*opt):
     P,C,E=episode(d); T,tot=timeline(d,E); opt=list(opt); only=''
     if opt and not opt[0].startswith('--'): only=opt.pop(0)
     eng=opt[opt.index('--engine')+1] if '--engine' in opt else C.get('engine','fal'); draft='--draft' in opt; go_='--go' in opt; again='--again' in opt
+    if go_: S.voice_gate(d,opt)   # nothing is paid for pictures that move to unchecked voices
     if eng not in ('fal','kling','higgsfield'): sys.exit('engine is fal, kling or higgsfield')
     if draft and eng=='kling': sys.exit('drafts work on fal and Higgsfield')
     want={s['id'] for s in ids(E,only)}; (d/'clips').mkdir(exist_ok=True); J=[]; rec=lambda k:d/f'clips/{k}.json'; R={s['id']:S.load(rec(s['id'])) for s in E['shots'] if rec(s['id']).exists()}

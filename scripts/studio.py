@@ -13,7 +13,7 @@
   img     <out.png> "<prompt>" [--ref file]... [--size 1152x2048] [--quality high|medium]   one picture with GPT Image
   new     <reel> "Title" [--talking]   reel folder + starter episode.json (narrated, or the talking method)
   board   <reel> [3,7]           storyboard: one picture per shot -> board/NN.png and board.html (about $0.06 a shot)
-  say     <reel> [1,8]           Japanese lines -> v/NN.wav, each transcribed back
+  say     <reel> [1,8]           Japanese lines -> v/NN.wav, each heard back by the shared voice check (a failing line is redone)
 
  narrated method (Kling 4.5): board, say, music, then
   still   <reel>                 animatic.mp4: the moving storyboard with the real sound
@@ -174,17 +174,35 @@ def board(d,only=''):
     open(d/'board.html','w',encoding='utf-8').write(f"<!doctype html><meta charset=utf-8><title>{E['title']}</title><style>body{{font:15px system-ui;background:#111;color:#eee;margin:24px}}.g{{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}}img{{width:100%;border-radius:8px}}.l{{color:#ffd54a}}p{{margin:4px 0}}</style><h1>{E['title']}</h1><div class=g>{rows}</div>")
     print(d/'board.html','| the storyboard is for approval only; the video uses the sheets and the pictures in fig/')
 
-def say(d,only=''):
+VC=R/'scripts'/'voicecheck'/'vc.mjs'
+def voice_check(d,lines,lang='ja'):
+    """The shared voice check (scripts/voicecheck, the same one every Sparta skill that speaks uses): every line heard back,
+    written / heard / fix, and a failing line is recorded again on its own (2 rounds at most)."""
+    node=shutil.which('node')
+    if not node: print('voice check skipped: install Node 18+ (nodejs.org) to check the voices'); return 0
+    for i,t in lines: (d/f'v/{i}.txt').write_text(t,encoding='utf-8')
+    redo=f'"{sys.executable}" "{Path(__file__).resolve()}" say "{d}" {{id}} --no-check'
+    return subprocess.run([node,str(VC),'check','--script',str(d/'v'),'--audio',str(d/'v'),'--lang',lang,'--only',','.join(i for i,_ in lines),'--regen','--regen-cmd',redo]).returncode
+def voice_gate(d,a=()):
+    """Before anything is paid: the voices in v/ passed the voice check (or the member listened and accepted them)."""
+    if '--skip-voice-check' in a: return
+    node=shutil.which('node')
+    if not node: print('voice check skipped: install Node 18+ (nodejs.org)'); return
+    if subprocess.run([node,str(VC),'gate','--audio',str(d/'v')]).returncode:
+        sys.exit('Stopped before paying: the voices have not passed the voice check. Run say again (it checks every line), or add --skip-voice-check if the member listened and they are right.')
+
+def say(d,only='',*opt):
     P,C,E=episode(d); (d/'v').mkdir(exist_ok=True)
     def go(a):
         i,s=a; o=d/f'v/{i:02d}'
         open(f'{o}.mp3','wb').write(eleven(f"text-to-speech/{C[s['who']]['voice']}?output_format=mp3_44100_128",{'text':(s.get('tag','')+' '+s['ja']).strip(),'model_id':os.environ.get('STUDIO_TTS_MODEL','eleven_v4'),'language_code':'ja','voice_settings':{'stability':.4,'similarity_boost':.8}}))
         cut='silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse'
         ff('-i',f'{o}.mp3','-af',cut+',atempo=1.1,loudnorm=I=-16:TP=-1.5','-ar','48000','-ac','1',f'{o}.wav')
-        return f"{i:02d} {float(probe(f'{o}.wav')):.2f}s of {s['s']}s | {s['ja']} | heard: {stt(f'{o}.wav').get('text')}"
-    J=[(i,s) for i,s in enumerate(E['shots'],1) if s.get('who') and (not only or str(i) in only.split(','))]
+        return f"{i:02d} {float(probe(f'{o}.wav')):.2f}s of {s['s']}s | {s['ja']}"
+    J=[(i,s) for i,s in enumerate(E['shots'],1) if s.get('who') and (not only or i in {int(x) for x in only.split(',') if x.isdigit()})]
     with Pool(4) as p:
         for r in p.map(go,J): print(r,flush=True)
+    if '--no-check' not in opt: voice_check(d,[(f'{i:02d}',s['ja']) for i,s in J])
 
 def build(d):
     P,C,E=episode(d); S,tot=spans(E); lines=[];Pr=[];T=[];cues={'total':tot}
@@ -219,6 +237,7 @@ def build(d):
 
 def render(d,*a):
     key('FAL_KEY'); n=load(d/'episode.json').get('take','take')
+    if '--dry-run' not in a: voice_gate(d,a)
     subprocess.run([sys.executable,str(R/'scripts/submit.py'),str(d/'job.json'),*a],check=True)
     if '--dry-run' not in a and n!='take' and (d/f'{n}.mp4').exists(): shutil.copy(d/f'{n}.mp4',take(d))
 

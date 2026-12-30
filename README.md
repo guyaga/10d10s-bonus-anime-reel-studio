@@ -41,6 +41,9 @@ Install the anime-reel-studio skill from https://github.com/guyaga/10d10s-bonus-
 ## כמה זה עולה (דצמבר 2026, בערך)
 סטוריבורד של 8 תמונות: 2 דולר. וידאו ל-30 שניות ב-fal: 2.40 דולר לטיוטה, ועוד 8.90 דולר לגרסה הסופית ב-1080p. בחשבון Kling בערך 540 קרדיטים, וב-Higgsfield בערך 90.
 
+## Voice check
+Every voice line is heard back and compared with the script before anything is paid (the shared Sparta voice check): a table of written / heard / fix, and a failing line is recorded again on its own. Uses your ElevenLabs key, under $0.01 a reel.
+
 ## פרטיות
 התמונות נשארות במחשב שלכם, ונשלחות רק ל-OpenAI כדי לצייר את הדמות. משתמשים רק בתמונות של אנשים שהסכימו לזה.
 
